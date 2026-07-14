@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Services | Agency</title>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,300;1,9..40,400&display=swap"
+    rel="stylesheet">
+  <script src="https://unpkg.com/@phosphor-icons/web"></script>
+  <link rel="stylesheet" href="assets/css/main.css">
+  <link rel="stylesheet" href="assets/css/layout.css">
+  <link rel="stylesheet" href="assets/css/components.css">
+
+  <style>
+    .page-header {
+      padding: 10rem 0 0;
+      text-align: center;
+      background: transparent;
+    }
+
+    .page-header-text {
+      padding-bottom: 3rem;
+    }
+
+    .page-header-hero {
+      width: 100%;
+      border-radius: 1.5rem;
+      overflow: hidden;
+      aspect-ratio: 16/9;
+      margin-top: 3rem;
+      max-height: 680px;
+    }
+
+    .page-header-hero img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .service-detail {
+      padding: var(--spacing-lg) 0;
+    }
+
+    .service-detail:nth-child(even) .container .grid {
+      direction: rtl;
+    }
+
+    .service-detail:nth-child(even) .container .grid>* {
+      direction: ltr;
+    }
+
+
+
+    .feature-list {
+      margin-top: 1.5rem;
+    }
+
+    .feature-list li {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      margin-bottom: 0.75rem;
+      color: var(--text-muted);
+    }
+
+    .feature-list i {
+      color: var(--primary);
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- Navigation -->
+  <nav class="navbar scrolled">
+    <div class="container nav-container">
+      <a href="index.html" class="logo">
+        <img src="assets/images/logo (2).png" alt="Agency Logo" style="height: 40px; width: auto; display: block;">
+      </a>
+      <button class="mobile-menu-btn" aria-label="Toggle Menu">
+        <i class="ph ph-list"></i>
+      </button>
+      <div class="nav-links">
+        <a href="about.html" class="nav-link">About</a>
+        <a href="services.html" class="nav-link active">Services</a>
+        <a href="case-study.html" class="nav-link">Work</a>
+        <a href="pricing.html" class="nav-link">Pricing</a>
+      </div>
+      <div class="nav-actions">
+        <a href="contact.html" class="btn btn-dark">
+          <i class="ph-fill ph-play"></i> Get Started
+        </a>
+      </div>
+    </div>
+  </nav>
+
+  <header class="page-header">
+    <div class="container">
+      <div class="page-header-text">
+        <h1 class="gsap-fade-up" style="font-size: clamp(3rem, 7vw, 6.5rem); font-weight: 400; letter-spacing: -0.04em; line-height: 1.1; margin-bottom: 1.5rem;">Comprehensive digital<br>solutions.</h1>
+        <p class="gsap-fade-up" style="max-width: 600px; margin: 0 auto; font-size: 1.125rem; color: var(--text-muted);">Everything you need to build, launch, and grow your digital presence.</p>
+      </div>
+      <div class="page-header-hero gsap-fade-up">
+        <img src="https://images.unsplash.com/photo-1600880292203-757bb62b4baf?auto=format&fit=crop&w=1920&q=80" alt="Our Services - Digital Solutions">
+      </div>
+    </div>
+  </header>
+
+  <!-- Service 1 -->
+  <section class="service-detail">
+    <div class="container">
+      <div class="grid grid-cols-2 items-center gap-lg">
+        <div class="gsap-fade-up">
+          <h2>UI/UX Design</h2>
+          <p>We create beautiful, intuitive interfaces that users love. Our design process is rooted in deep research
+            and user psychology to ensure high engagement and conversion rates.</p>
+          <ul class="feature-list">
+            <li><i class="ph-fill ph-check-circle"></i> Wireframing & Prototyping</li>
+            <li><i class="ph-fill ph-check-circle"></i> User Research & Testing</li>
+            <li><i class="ph-fill ph-check-circle"></i> Visual Design Systems</li>
+            <li><i class="ph-fill ph-check-circle"></i> Interaction Design</li>
+          </ul>
+        </div>
+        <div class="gsap-fade-up" style="border-radius: 1.25rem; overflow: hidden; aspect-ratio: 4/3;">
+          <img src="https://images.unsplash.com/photo-1534447677768-be436bb09401?auto=format&fit=crop&w=1200&q=80" alt="UI/UX Design" style="width: 100%; height: 100%; object-fit: cover; display: block;">
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Service 2 -->
+  <section class="service-detail">
+    <div class="container">
+      <div class="grid grid-cols-2 items-center gap-lg">
+        <div class="gsap-fade-up">
+          <h2>Web Development</h2>
+          <p>We build high-performance, scalable web applications using the latest modern technologies. From corporate
+            websites to complex SaaS platforms, we deliver clean and maintainable code.</p>
+          <ul class="feature-list">
+            <li><i class="ph-fill ph-check-circle"></i> Custom Web Applications</li>
+            <li><i class="ph-fill ph-check-circle"></i> E-commerce Solutions</li>
+            <li><i class="ph-fill ph-check-circle"></i> CMS Integration (Headless)</li>
+            <li><i class="ph-fill ph-check-circle"></i> Performance Optimization</li>
+          </ul>
+        </div>
+        <div class="gsap-fade-up" style="border-radius: 1.25rem; overflow: hidden; aspect-ratio: 4/3;">
+          <img src="https://images.unsplash.com/photo-1555066931-4365d14bab8c?auto=format&fit=crop&w=1200&q=80" alt="Web Development" style="width: 100%; height: 100%; object-fit: cover; display: block;">
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Service 3 -->
+  <section class="service-detail">
+    <div class="container">
+      <div class="grid grid-cols-2 items-center gap-lg">
+        <div class="gsap-fade-up">
+          <h2>Brand Strategy</h2>
+          <p>Your brand is more than just a logo. We help you define your unique voice, positioning, and visual identity
+            to stand out in a crowded market and connect with your audience on a deeper level.</p>
+          <ul class="feature-list">
+            <li><i class="ph-fill ph-check-circle"></i> Brand Positioning</li>
+            <li><i class="ph-fill ph-check-circle"></i> Logo & Identity Design</li>
+            <li><i class="ph-fill ph-check-circle"></i> Brand Guidelines</li>
+            <li><i class="ph-fill ph-check-circle"></i> Copywriting & Tone of Voice</li>
+          </ul>
+        </div>
+        <div class="gsap-fade-up" style="border-radius: 1.25rem; overflow: hidden; aspect-ratio: 4/3;">
+          <img src="https://images.unsplash.com/photo-1561070791-2526d30994b5?auto=format&fit=crop&w=1200&q=80" alt="Brand Strategy" style="width: 100%; height: 100%; object-fit: cover; display: block;">
+        </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="section-padding">
+    <div class="container text-center gsap-fade-up">
+      <h2>Need a custom solution?</h2>
+      <p style="margin: 1rem auto 2rem;">We tailor our services to meet your specific project requirements.</p>
+      <a href="contact.html" class="btn">Get a Proposal</a>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="footer-bg">
+      <img src="assets/images/logo (1).png" alt="" aria-hidden="true">
+    </div>
+    <div class="container relative z-10">
+      <div class="footer-grid-custom">
+        <div class="footer-brand">
+          <p>Elevating brands.<br>Digitally.</p>
+        </div>
+        <div class="footer-links-container">
+          <div>
+            <h4 class="footer-heading">Services</h4>
+            <div class="footer-links">
+              <a href="services.html" class="footer-link">UI/UX Design</a>
+              <a href="services.html" class="footer-link">Web Development</a>
+              <a href="services.html" class="footer-link">Brand Strategy</a>
+              <a href="services.html" class="footer-link">Digital Marketing</a>
+            </div>
+          </div>
+          <div>
+            <h4 class="footer-heading">Work</h4>
+            <div class="footer-links">
+              <a href="case-study.html" class="footer-link">Case Studies</a>
+              <a href="blog.html" class="footer-link">Blog</a>
+              <a href="pricing.html" class="footer-link">Pricing</a>
+            </div>
+          </div>
+          <div>
+            <h4 class="footer-heading">Company</h4>
+            <div class="footer-links">
+              <a href="about.html" class="footer-link">About</a>
+              <a href="contact.html" class="footer-link">Contact</a>
+              <a href="privacy.html" class="footer-link">Privacy</a>
+              <a href="terms.html" class="footer-link">Terms</a>
+            </div>
+          </div>
+          <div>
+            <h4 class="footer-heading">Connect</h4>
+            <div class="footer-links">
+              <a href="#" class="footer-link">Twitter / X</a>
+              <a href="#" class="footer-link">LinkedIn</a>
+              <a href="#" class="footer-link">Instagram</a>
+              <a href="#" class="footer-link">Dribbble</a>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p style="margin: 0; color: inherit; font-size: inherit;">Copyright &copy; Agency 2026. All rights reserved.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="https://unpkg.com/lenis@1.0.45/dist/lenis.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+  <script src="assets/js/main.js"></script>
+  <script src="assets/js/animations.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FAQ | Agency</title>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,300;1,9..40,400&display=swap"
+    rel="stylesheet">
+  <script src="https://unpkg.com/@phosphor-icons/web"></script>
+  <link rel="stylesheet" href="assets/css/main.css">
+  <link rel="stylesheet" href="assets/css/layout.css">
+  <link rel="stylesheet" href="assets/css/components.css">
+
+  <style>
+    .page-header {
+      padding: 10rem 0 0;
+      text-align: center;
+      background: transparent;
+    }
+
+    .page-header-text {
+      padding-bottom: 3rem;
+    }
+
+    .page-header-hero {
+      width: 100%;
+      border-radius: 1.5rem;
+      overflow: hidden;
+      aspect-ratio: 16/9;
+      margin-top: 3rem;
+      max-height: 680px;
+    }
+
+    .page-header-hero img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .faq-container {
+      max-width: 800px;
+      margin: 0 auto;
+    }
+  </style>
+</head>
+
+<body>
+
+  <nav class="navbar scrolled">
+    <div class="container nav-container">
+      <a href="index.html" class="logo"><img src="assets/images/logo (2).png" alt="Agency Logo" style="height: 40px; width: auto; display: block;"></a>
+      <button class="mobile-menu-btn" aria-label="Toggle Menu">
+        <i class="ph ph-list"></i>
+      </button>
+      <div class="nav-links">
+        <a href="about.html" class="nav-link">About</a>
+        <a href="services.html" class="nav-link">Services</a>
+        <a href="case-study.html" class="nav-link">Work</a>
+        <a href="pricing.html" class="nav-link">Pricing</a>
+      </div>
+      <div class="nav-actions">
+        <a href="contact.html" class="btn btn-dark">
+          <i class="ph-fill ph-play"></i> Get Started
+        </a>
+      </div>
+    </div>
+  </nav>
+
+  <header class="page-header">
+    <div class="container">
+      <div class="page-header-text">
+        <h1 class="gsap-fade-up" style="font-size: clamp(3rem, 7vw, 6.5rem); font-weight: 400; letter-spacing: -0.04em; line-height: 1.1; margin-bottom: 1.5rem;">Frequently asked<br>questions.</h1>
+        <p class="gsap-fade-up" style="max-width: 600px; margin: 0 auto; font-size: 1.125rem; color: var(--text-muted);">Everything you need to know about working with us.</p>
+      </div>
+      <div class="page-header-hero gsap-fade-up">
+        <img src="https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?auto=format&fit=crop&w=1920&q=80" alt="FAQ - Frequently Asked Questions">
+      </div>
+    </div>
+  </header>
+
+  <section class="section-padding">
+    <div class="container">
+      <div class="faq-container gsap-fade-up">
+
+        <div class="accordion-item">
+          <div class="accordion-header">
+            <h3 class="accordion-title">What is your typical project timeline?</h3>
+            <i class="ph ph-plus accordion-icon"></i>
+          </div>
+          <div class="accordion-content">
+            <p>Project timelines vary depending on scope and complexity. A standard corporate website typically takes
+              4-6 weeks, while complex web applications may take 3-6 months. We will provide a detailed timeline during
+              the proposal phase.</p>
+          </div>
+        </div>
+
+        <div class="accordion-item">
+          <div class="accordion-header">
+            <h3 class="accordion-title">Do you offer post-launch support?</h3>
+            <i class="ph ph-plus accordion-icon"></i>
+          </div>
+          <div class="accordion-content">
+            <p>Yes, all our projects include a standard warranty period for bug fixes. We also offer monthly retainer
+              packages for ongoing maintenance, updates, and feature enhancements.</p>
+          </div>
+        </div>
+
+        <div class="accordion-item">
+          <div class="accordion-header">
+            <h3 class="accordion-title">What technologies do you use?</h3>
+            <i class="ph ph-plus accordion-icon"></i>
+          </div>
+          <div class="accordion-content">
+            <p>We are tech-agnostic but favor modern, scalable stacks. For front-end, we often use React/Next.js or
+              Vanilla JS for highly custom animations. For back-end, we utilize Node.js, Python, or serverless
+              architectures depending on the specific requirements.</p>
+          </div>
+        </div>
+
+        <div class="accordion-item">
+          <div class="accordion-header">
+            <h3 class="accordion-title">How does the billing process work?</h3>
+            <i class="ph ph-plus accordion-icon"></i>
+          </div>
+          <div class="accordion-content">
+            <p>We typically structure payments in milestones: 30% upfront to commence work, 40% upon design
+              approval/mid-point, and 30% prior to final launch. For enterprise projects, custom billing schedules can
+              be arranged.</p>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="section-padding">
+    <div class="container text-center gsap-fade-up">
+      <h2>Still have questions?</h2>
+      <p style="margin: 1rem auto 2rem;">Reach out to our team for personalized answers.</p>
+      <a href="contact.html" class="btn">Contact Us</a>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="footer-bg">
+      <img src="assets/images/logo (1).png" alt="" aria-hidden="true">
+    </div>
+    <div class="container relative z-10">
+      <div class="footer-grid-custom">
+        <div class="footer-brand">
+          <p>Elevating brands.<br>Digitally.</p>
+        </div>
+        <div class="footer-links-container">
+          <div>
+            <h4 class="footer-heading">Services</h4>
+            <div class="footer-links">
+              <a href="services.html" class="footer-link">UI/UX Design</a>
+              <a href="services.html" class="footer-link">Web Development</a>
+              <a href="services.html" class="footer-link">Brand Strategy</a>
+              <a href="services.html" class="footer-link">Digital Marketing</a>
+            </div>
+          </div>
+          <div>
+            <h4 class="footer-heading">Work</h4>
+            <div class="footer-links">
+              <a href="case-study.html" class="footer-link">Case Studies</a>
+              <a href="blog.html" class="footer-link">Blog</a>
+              <a href="pricing.html" class="footer-link">Pricing</a>
+            </div>
+          </div>
+          <div>
+            <h4 class="footer-heading">Company</h4>
+            <div class="footer-links">
+              <a href="about.html" class="footer-link">About</a>
+              <a href="contact.html" class="footer-link">Contact</a>
+              <a href="privacy.html" class="footer-link">Privacy</a>
+              <a href="terms.html" class="footer-link">Terms</a>
+            </div>
+          </div>
+          <div>
+            <h4 class="footer-heading">Connect</h4>
+            <div class="footer-links">
+              <a href="#" class="footer-link">Twitter / X</a>
+              <a href="#" class="footer-link">LinkedIn</a>
+              <a href="#" class="footer-link">Instagram</a>
+              <a href="#" class="footer-link">Dribbble</a>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p style="margin: 0; color: inherit; font-size: inherit;">Copyright &copy; Agency 2026. All rights reserved.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="https://unpkg.com/lenis@1.0.45/dist/lenis.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+  <script src="assets/js/main.js"></script>
+  <script src="assets/js/animations.js"></script>
+</body>
+
+</html>

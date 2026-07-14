@@ -1,0 +1,539 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description"
+    content="Premium Agency Template - Elevating brands with cutting-edge design and development.">
+  <title>Agency | Elevating Brands</title>
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,300;1,9..40,400&display=swap"
+    rel="stylesheet">
+
+  <!-- Icons -->
+  <script src="https://unpkg.com/@phosphor-icons/web"></script>
+
+  <!-- CSS -->
+  <link rel="stylesheet" href="assets/css/main.css">
+  <link rel="stylesheet" href="assets/css/layout.css">
+  <link rel="stylesheet" href="assets/css/components.css">
+
+  <!-- Inline styles for unique home sections -->
+  <style>
+    /* Hero Section */
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      position: relative;
+      overflow: hidden;
+      padding-top: 5rem;
+      background: url('https://images.unsplash.com/photo-1508624217470-5ef0f947d8be?auto=format&fit=crop&w=1920&q=80') center/cover no-repeat;
+    }
+
+    .hero::after {
+      content: '';
+      position: absolute;
+      bottom: -10px;
+      left: 0;
+      width: 100%;
+      height: 250px;
+      background: linear-gradient(to top, var(--background) 0%, transparent 100%);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      mask-image: linear-gradient(to top, black 20%, transparent 100%);
+      -webkit-mask-image: linear-gradient(to top, black 20%, transparent 100%);
+      pointer-events: none;
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 10;
+      max-width: 900px;
+      margin: 0 auto;
+      text-align: center;
+    }
+
+    .hero-content h1 {
+      color: #fff;
+      font-size: clamp(3rem, 7vw, 6.5rem);
+      line-height: 1.1;
+      margin-bottom: 2rem;
+      letter-spacing: -0.04em;
+    }
+
+    .hero-search {
+      max-width: 500px;
+      margin: 2rem auto;
+      position: relative;
+    }
+
+    .hero-search input {
+      width: 100%;
+      padding: 1.25rem 3rem 1.25rem 2rem;
+      border-radius: var(--radius-full);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      background: rgba(255, 255, 255, 0.2);
+      backdrop-filter: blur(10px);
+      color: #fff;
+      font-size: 1rem;
+      box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
+      transition: var(--transition);
+    }
+
+    .hero-search input:focus {
+      outline: none;
+      background: rgba(255, 255, 255, 0.3);
+      border-color: rgba(255, 255, 255, 0.5);
+    }
+
+    .hero-search input::placeholder {
+      color: rgba(255, 255, 255, 0.8);
+    }
+
+    .hero-search button {
+      position: absolute;
+      right: 0.5rem;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background: #fff;
+      color: var(--text);
+      border: none;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: var(--transition);
+      font-weight: bold;
+    }
+
+    .hero-badges {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      margin-top: 1rem;
+    }
+
+    .hero-badges .badge {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      background: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--text);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .hero-btns {
+      display: flex;
+      gap: 1rem;
+      justify-content: center;
+      margin-top: 2rem;
+    }
+
+    /* Process Section */
+    .process-step {
+      text-align: center;
+      position: relative;
+    }
+
+    .step-number {
+      width: 60px;
+      height: 60px;
+      background: var(--gradient-primary);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.5rem;
+      font-weight: 600;
+      color: #fff;
+      margin: 0 auto 1.5rem;
+      box-shadow: var(--shadow-glow);
+    }
+
+    .service-image-card {
+      position: relative;
+      border-radius: 12px;
+      overflow: hidden;
+      flex-shrink: 0;
+      width: 420px;
+      height: 620px;
+      display: flex;
+      align-items: flex-end;
+      padding: 1.25rem;
+      text-align: left;
+      text-decoration: none;
+      cursor: pointer;
+      margin-right: -336px;
+      transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1),
+        box-shadow 0.4s ease;
+      box-shadow: -6px 0 20px rgba(0, 0, 0, 0.25);
+    }
+
+    .service-image-card:hover {
+      transform: translateY(-24px) scale(1.03);
+      z-index: 10 !important;
+      box-shadow: 0 32px 64px rgba(0, 0, 0, 0.35);
+    }
+
+    .service-image-card:last-child {
+      margin-right: 0;
+    }
+
+    .service-bg-img {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      z-index: 0;
+      transition: transform 0.5s ease;
+    }
+
+    .service-image-card:hover .service-bg-img {
+      transform: scale(1.06);
+    }
+
+    .service-card-content {
+      position: relative;
+      z-index: 10;
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(8px);
+      border-radius: 8px;
+      padding: 1rem 1.25rem;
+      width: 100%;
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.08);
+      opacity: 0;
+      transform: translateY(10px);
+      transition: opacity 0.3s ease, transform 0.3s ease;
+      pointer-events: none;
+    }
+
+    .service-image-card:hover .service-card-content {
+      opacity: 1;
+      transform: translateY(0);
+      pointer-events: auto;
+    }
+
+    .service-card-content h3 {
+      font-size: 1.1rem;
+      margin-bottom: 0.35rem;
+      color: #111827;
+      font-weight: 600;
+    }
+
+    .service-card-content p {
+      font-size: 0.8rem;
+      color: #4B5563;
+      margin: 0;
+      line-height: 1.5;
+    }
+
+    .services-fan-grid {
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      padding-bottom: 30px;
+      padding-top: 40px;
+      overflow: visible;
+      position: relative;
+      z-index: 1;
+    }
+
+    @media (max-width: 768px) {
+      .services-fan-grid {
+        flex-wrap: wrap;
+        gap: 1rem;
+        padding: 1rem 0;
+      }
+
+      .service-image-card {
+        margin-right: 0 !important;
+        width: calc(50% - 0.5rem) !important;
+        height: 280px !important;
+      }
+
+      .service-card-content {
+        opacity: 1 !important;
+        transform: none !important;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .service-image-card {
+        width: 100% !important;
+        height: 260px !important;
+      }
+    }
+  </style>
+
+</head>
+
+<body>
+
+  <!-- Navigation -->
+  <nav class="navbar">
+    <div class="container nav-container">
+      <a href="index.html" class="logo">
+        <img src="assets/images/logo (2).png" alt="Agency Logo" style="height: 40px; width: auto; display: block;">
+      </a>
+
+      <button class="mobile-menu-btn" aria-label="Toggle Menu">
+        <i class="ph ph-list"></i>
+      </button>
+
+      <div class="nav-links">
+        <a href="about.html" class="nav-link">About</a>
+        <a href="services.html" class="nav-link">Services</a>
+        <a href="case-study.html" class="nav-link">Work</a>
+        <a href="pricing.html" class="nav-link">Pricing</a>
+      </div>
+
+      <div class="nav-actions">
+        <a href="contact.html" class="btn btn-dark">
+          <i class="ph-fill ph-play"></i> Get Started
+        </a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Hero Section -->
+  <section class="hero">
+    <div class="container">
+      <div class="hero-content gsap-fade-up">
+        <h1>Get found.<br>Automatically.</h1>
+
+        <div class="hero-search">
+          <input type="text" placeholder="Best tools for remote team collaboration">
+          <button aria-label="Search">
+            <i class="ph ph-arrow-up"></i>
+          </button>
+        </div>
+
+        <p style="margin-top: 2rem; color: #fff; font-size: 1.125rem;">Create content that answers real customer
+          questions<br>– and show up on</p>
+        <div class="hero-badges">
+          <div class="badge"><i class="ph-fill ph-google-logo"></i></div>
+          <div class="badge"><i class="ph-fill ph-magic-wand"></i></div>
+          <div class="badge"><span style="font-weight: 800; font-size: 0.8rem;">AI</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Services Section -->
+  <section class="section-padding">
+    <div class="container">
+      <div class="text-center gsap-fade-up" style="max-width: 800px; margin: 0 auto 4rem;">
+        <h2 class="massive-heading">Search has changed.<br>Have you?</h2>
+        <p style="font-size: 1.125rem;">People no longer search with keywords – they ask questions that ChatGPT,
+          Perplexity, and Google answer. Brands that grow today are the ones that appear in those answers.</p>
+      </div>
+
+      <div class="services-fan-grid services-fan-animate">
+        <!-- Service 1 -->
+        <a href="services.html" class="service-image-card">
+          <img src="https://images.unsplash.com/photo-1534447677768-be436bb09401?auto=format&fit=crop&w=800&q=80"
+            alt="UI/UX Design" class="service-bg-img">
+          <div class="service-card-content">
+            <h3>UI/UX Design</h3>
+            <p>We create beautiful, intuitive interfaces that users love, focusing on conversion and aesthetics.</p>
+          </div>
+        </a>
+        <!-- Service 2 -->
+        <a href="services.html" class="service-image-card">
+          <img src="https://images.unsplash.com/photo-1509803874385-db7c23652552?auto=format&fit=crop&w=800&q=80"
+            alt="Web Development" class="service-bg-img">
+          <div class="service-card-content">
+            <h3>Web Development</h3>
+            <p>High-performance, scalable web applications built with modern technologies.</p>
+          </div>
+        </a>
+        <!-- Service 3 -->
+        <a href="services.html" class="service-image-card">
+          <img src="https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=800&q=80"
+            alt="Brand Strategy" class="service-bg-img">
+          <div class="service-card-content">
+            <h3>Brand Strategy</h3>
+            <p>Comprehensive branding solutions that align with your business goals and resonate with your audience.</p>
+          </div>
+        </a>
+        <!-- Service 4 -->
+        <a href="services.html" class="service-image-card">
+          <img src="https://images.unsplash.com/photo-1551434678-e076c223a692?auto=format&fit=crop&w=800&q=80"
+            alt="SEO & Content" class="service-bg-img">
+          <div class="service-card-content">
+            <h3>SEO & Content</h3>
+            <p>Data-driven content strategies that rank and convert across every search platform.</p>
+          </div>
+        </a>
+        <!-- Service 5 -->
+        <a href="services.html" class="service-image-card">
+          <img src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=800&q=80"
+            alt="Analytics & Growth" class="service-bg-img">
+          <div class="service-card-content">
+            <h3>Analytics & Growth</h3>
+            <p>Track performance and scale what works with deep insights and growth frameworks.</p>
+          </div>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Process Tabs Section -->
+  <section class="process-section section-padding relative overflow-hidden"
+    style="min-height: 100vh; display: flex; flex-direction: column; align-items: center; justify-content: center;">
+
+    <div class="container relative z-10" style="text-align: center;">
+
+      <!-- Navigation Badges -->
+      <div class="process-tabs-wrapper gsap-fade-up">
+        <div class="process-tab-indicator"></div>
+        <button class="process-tab active" data-index="0">Discover</button>
+        <button class="process-tab" data-index="1">Create</button>
+        <button class="process-tab" data-index="2">Publish</button>
+        <button class="process-tab" data-index="3">Grow</button>
+      </div>
+
+      <!-- Content Container -->
+      <div class="process-content-container relative" style="overflow: hidden; transition: height 0.45s ease;">
+
+        <!-- Pane 1 -->
+        <div class="process-pane active" id="pane-0">
+          <h2 class="massive-heading" style="margin-bottom: 1rem; color: #fff;">Find the questions worth answering</h2>
+          <p style="font-size: 1.125rem; max-width: 600px; margin: 0 auto 3rem; color: #fff;">Surface real opportunities
+            from data and search intent. Understanding your goals, audience, and market without guesswork.</p>
+          <div class="process-img-wrapper">
+            <img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=1200&q=80"
+              alt="Discover" class="process-mockup-img">
+          </div>
+        </div>
+
+        <!-- Pane 2 -->
+        <div class="process-pane" id="pane-1">
+          <h2 class="massive-heading" style="margin-bottom: 1rem; color: #fff;">Articles engineered to be the answer
+          </h2>
+          <p style="font-size: 1.125rem; max-width: 600px; margin: 0 auto 3rem; color: #fff;">Crafting beautiful
+            interfaces and user experiences. Every pixel is fully structured for maximum conversion.</p>
+          <div class="process-img-wrapper">
+            <img src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=1200&q=80"
+              alt="Create" class="process-mockup-img">
+          </div>
+        </div>
+
+        <!-- Pane 3 -->
+        <div class="process-pane" id="pane-2">
+          <h2 class="massive-heading" style="margin-bottom: 1rem; color: #fff;">Built for instant publishing</h2>
+          <p style="font-size: 1.125rem; max-width: 600px; margin: 0 auto 3rem; color: #fff;">Bringing designs to life
+            with clean, scalable code. High performance across all devices and platforms.</p>
+          <div class="process-img-wrapper">
+            <img src="https://images.unsplash.com/photo-1555066931-4365d14bab8c?auto=format&fit=crop&w=1200&q=80"
+              alt="Publish" class="process-mockup-img">
+          </div>
+        </div>
+
+        <!-- Pane 4 -->
+        <div class="process-pane" id="pane-3">
+          <h2 class="massive-heading" style="margin-bottom: 1rem; color: #fff;">Grow without limits</h2>
+          <p style="font-size: 1.125rem; max-width: 600px; margin: 0 auto 3rem; color: #fff;">Deploying your project and
+            monitoring success. We ensure your brand grows and dominates the market effortlessly.</p>
+          <div class="process-img-wrapper">
+            <img src="https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=1200&q=80"
+              alt="Grow" class="process-mockup-img">
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA Section -->
+  <section class="section-padding cta-section">
+    <div class="container">
+      <div class="cta-card gsap-fade-up">
+        <h2>Ready to start your next project?</h2>
+        <p style="max-width: 500px; margin: 1rem auto 2rem; color: var(--text);">Let's discuss how we can help you
+          achieve your digital goals.</p>
+        <a href="contact.html" class="btn">Start a Project <i class="ph ph-paper-plane-right"></i></a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="footer-bg">
+      <img src="assets/images/logo (1).png" alt="" aria-hidden="true">
+    </div>
+    <div class="container relative z-10">
+      <div class="footer-grid-custom">
+        <div class="footer-brand">
+          <p>Elevating brands.<br>Digitally.</p>
+        </div>
+
+        <div class="footer-links-container">
+          <div>
+            <h4 class="footer-heading">Services</h4>
+            <div class="footer-links">
+              <a href="services.html" class="footer-link">UI/UX Design</a>
+              <a href="services.html" class="footer-link">Web Development</a>
+              <a href="services.html" class="footer-link">Brand Strategy</a>
+              <a href="services.html" class="footer-link">Digital Marketing</a>
+            </div>
+          </div>
+          <div>
+            <h4 class="footer-heading">Work</h4>
+            <div class="footer-links">
+              <a href="case-study.html" class="footer-link">Case Studies</a>
+              <a href="blog.html" class="footer-link">Blog</a>
+              <a href="pricing.html" class="footer-link">Pricing</a>
+            </div>
+          </div>
+          <div>
+            <h4 class="footer-heading">Company</h4>
+            <div class="footer-links">
+              <a href="about.html" class="footer-link">About</a>
+              <a href="contact.html" class="footer-link">Contact</a>
+              <a href="privacy.html" class="footer-link">Privacy</a>
+              <a href="terms.html" class="footer-link">Terms</a>
+            </div>
+          </div>
+          <div>
+            <h4 class="footer-heading">Connect</h4>
+            <div class="footer-links">
+              <a href="#" class="footer-link">Twitter / X</a>
+              <a href="#" class="footer-link">LinkedIn</a>
+              <a href="#" class="footer-link">Instagram</a>
+              <a href="#" class="footer-link">Dribbble</a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p style="margin: 0; color: inherit; font-size: inherit;">Copyright &copy; Agency 2026. All rights reserved.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Scripts -->
+  <script src="https://unpkg.com/lenis@1.0.45/dist/lenis.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+  <script src="assets/js/main.js"></script>
+  <script src="assets/js/animations.js"></script>
+</body>
+
+</html>
