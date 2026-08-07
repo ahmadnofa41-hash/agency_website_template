@@ -152,34 +152,65 @@
     </div>
   </section>
 
-  <!-- Team Section -->
+  <!-- Cinematic Leadership Section -->
   <section class="section-padding">
     <div class="container">
-      <div class="text-center gsap-fade-up" style="margin-bottom: 4rem;">
-        <h2>Meet our leadership</h2>
-      </div>
+      <div class="leadership-cinematic gsap-fade-up">
+        <div class="leadership-left">
+          <div class="leadership-header">
+            <h2>Meet our leadership</h2>
+          </div>
+          
+          <div class="leadership-nav-container">
+            <ul class="leadership-nav">
+              <li class="leadership-nav-item active" data-index="0">
+                <span class="leadership-name">Alex Rivera</span>
+                <span class="leadership-role">CEO & Founder</span>
+              </li>
+              <li class="leadership-nav-item" data-index="1">
+                <span class="leadership-name">Sarah Chen</span>
+                <span class="leadership-role">Head of Design</span>
+              </li>
+              <li class="leadership-nav-item" data-index="2">
+                <span class="leadership-name">Marcus Johnson</span>
+                <span class="leadership-role">Lead Engineer</span>
+              </li>
+              <li class="leadership-nav-item" data-index="3">
+                <span class="leadership-name">Priya Patel</span>
+                <span class="leadership-role">Chief Strategy Officer</span>
+              </li>
+            </ul>
+            
+            <div class="leadership-descriptions">
+              <div class="leadership-desc active" data-index="0">
+                <p>Visionary leader with a decade of experience building world-class digital products. Alex drives the strategic direction and culture of excellence at Agency.</p>
+              </div>
+              <div class="leadership-desc" data-index="1">
+                <p>Award-winning designer obsessed with details. Sarah ensures every interface we create feels intuitive, luxurious, and perfectly aligned with the brand's core identity.</p>
+              </div>
+              <div class="leadership-desc" data-index="2">
+                <p>Technical mastermind who turns complex requirements into elegant, scalable solutions. Marcus leads our engineering team to push the boundaries of modern web technologies.</p>
+              </div>
+              <div class="leadership-desc" data-index="3">
+                <p>Strategic thinker mapping our growth and client success. Priya partners with top-tier brands to unlock digital transformation and sustainable market leadership.</p>
+              </div>
+            </div>
+          </div>
+        </div>
 
-      <div class="grid grid-cols-3 gsap-stagger-container">
-        <div class="team-member gsap-stagger-item">
-          <div class="team-image">
-            <i class="ph ph-user"></i>
+        <div class="leadership-right">
+          <div class="leadership-video-wrapper active" data-index="0">
+            <video src="assets/videos/Black_male_executive_crossing_arms_202607290803.mp4" muted playsinline></video>
           </div>
-          <h4>Alex Rivera</h4>
-          <p>CEO & Founder</p>
-        </div>
-        <div class="team-member gsap-stagger-item">
-          <div class="team-image">
-            <i class="ph ph-user"></i>
+          <div class="leadership-video-wrapper" data-index="1">
+            <video src="assets/videos/Woman_executive_turning_head_camera_202607290821.mp4" muted playsinline></video>
           </div>
-          <h4>Sarah Chen</h4>
-          <p>Head of Design</p>
-        </div>
-        <div class="team-member gsap-stagger-item">
-          <div class="team-image">
-            <i class="ph ph-user"></i>
+          <div class="leadership-video-wrapper" data-index="2">
+            <video src="assets/videos/Executive_turning_head_to_camera_202607290818.mp4" muted playsinline></video>
           </div>
-          <h4>Marcus Johnson</h4>
-          <p>Lead Engineer</p>
+          <div class="leadership-video-wrapper" data-index="3">
+            <video src="assets/videos/Black_female_executive_crossing_…_202607290802.mp4" muted playsinline></video>
+          </div>
         </div>
       </div>
     </div>
@@ -201,6 +232,7 @@
   <footer class="footer">
     <div class="footer-bg">
       <img src="assets/images/logo (1).png" alt="" aria-hidden="true">
+      <span class="footer-bg-tagline">Elevating brands.<br>Digitally.</span>
     </div>
     <div class="container relative z-10">
       <div class="footer-grid-custom">
@@ -256,6 +288,84 @@
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
   <script src="assets/js/main.js"></script>
   <script src="assets/js/animations.js"></script>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const navItems      = document.querySelectorAll('.leadership-nav-item');
+      const descriptions  = document.querySelectorAll('.leadership-desc');
+      const videoWrappers = document.querySelectorAll('.leadership-video-wrapper');
+      const section       = document.querySelector('.leadership-cinematic');
+
+      // Helper: get the currently active video element
+      function getActiveVideo() {
+        const activeWrapper = document.querySelector('.leadership-video-wrapper.active');
+        return activeWrapper ? activeWrapper.querySelector('video') : null;
+      }
+
+      // Play a video from the start
+      function playVideo(video) {
+        if (!video) return;
+        video.currentTime = 0;
+        video.play().catch(() => {});
+      }
+
+      // Pause a video and reset to start
+      function resetVideo(video) {
+        if (!video) return;
+        video.pause();
+        video.currentTime = 0;
+      }
+
+      // Navigation click: switch active member and restart that video
+      navItems.forEach(item => {
+        item.addEventListener('click', () => {
+          const index = item.getAttribute('data-index');
+
+          // Pause & reset the currently playing video
+          resetVideo(getActiveVideo());
+
+          // Swap active classes
+          navItems.forEach(nav => nav.classList.remove('active'));
+          descriptions.forEach(desc => desc.classList.remove('active'));
+          videoWrappers.forEach(wrapper => wrapper.classList.remove('active'));
+
+          item.classList.add('active');
+          document.querySelector(`.leadership-desc[data-index="${index}"]`).classList.add('active');
+          document.querySelector(`.leadership-video-wrapper[data-index="${index}"]`).classList.add('active');
+
+          // Play the new active video from the start
+          playVideo(getActiveVideo());
+        });
+      });
+
+      // ended event: video stops at last frame — no action needed (no loop)
+      videoWrappers.forEach(wrapper => {
+        const video = wrapper.querySelector('video');
+        if (video) {
+          video.addEventListener('ended', () => {
+            // Intentionally left empty — video stays on last frame
+          });
+        }
+      });
+
+      // IntersectionObserver: play active video when section enters view,
+      // pause & reset when section leaves view
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          const activeVideo = getActiveVideo();
+          if (entry.isIntersecting) {
+            playVideo(activeVideo);
+          } else {
+            resetVideo(activeVideo);
+          }
+        });
+      }, {
+        threshold: 0.25  // trigger when at least 25% of section is visible
+      });
+
+      if (section) observer.observe(section);
+    });
+  </script>
 </body>
 
 </html>
