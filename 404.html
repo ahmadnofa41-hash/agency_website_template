@@ -8,38 +8,15 @@
   <script src="https://unpkg.com/@phosphor-icons/web"></script>
   <link rel="stylesheet" href="assets/css/main.css">
   <link rel="stylesheet" href="assets/css/layout.css">
-  <link rel="stylesheet" href="assets/css/components.css">
+  <link rel="stylesheet" href="assets/css/components.css">`n  <link rel="stylesheet" href="assets/css/pages.css">
   
-  <style>
-    .error-section {
-      height: 100vh;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      text-align: center;
-      position: relative;
-    }
-    
-    .error-bg {
-      position: absolute;
-      top: 50%;
-      left: 50%;
-      transform: translate(-50%, -50%);
-      font-size: 30vw;
-      font-family: var(--font-display);
-      font-weight: 600;
-      color: rgba(0,0,0,0.03);
-      z-index: -1;
-      line-height: 1;
-      pointer-events: none;
-    }
-  </style>
+
 </head>
 <body>
 
   <nav class="navbar scrolled">
     <div class="container nav-container">
-      <a href="index.html" class="logo"><img src="assets/images/logo (2).png" alt="Agency Logo" style="height: 40px; width: auto; display: block;"></a>
+      <a href="index.html" class="logo"><img src="assets/images/logo (2).png" alt="Agency Logo"></a>
       <div class="nav-links">
         <a href="index.html" class="nav-link">Return Home</a>
       </div>
@@ -50,8 +27,8 @@
     <div class="error-bg">404</div>
     <div class="container">
       <div class="gsap-fade-up">
-        <h1 style="font-size: clamp(3rem, 5vw, 4rem);">Page Not Found</h1>
-        <p style="margin: 1rem auto 2rem; max-width: 400px;">The page you are looking for doesn't exist or has been moved.</p>
+        <h1 class="error-title">Page Not Found</h1>
+        <p class="error-subtitle">The page you are looking for doesn't exist or has been moved.</p>
         <a href="index.html" class="btn">Back to Home</a>
       </div>
     </div>
@@ -59,14 +36,6 @@
 
   <script src="https://unpkg.com/lenis@1.0.45/dist/lenis.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
-  <script src="assets/js/main.js"></script>
-  <script>
-    if (typeof gsap !== 'undefined') {
-      gsap.fromTo(".gsap-fade-up", 
-        { y: 30, opacity: 0 },
-        { y: 0, opacity: 1, duration: 1, ease: "power3.out", delay: 0.2 }
-      );
-    }
-  </script>
+  <script src="assets/js/main.js"></script>`n  <script src="assets/js/page-fade.js"></script>
 </body>
 </html>

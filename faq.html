@@ -11,47 +11,14 @@
   <script src="https://unpkg.com/@phosphor-icons/web"></script>
   <link rel="stylesheet" href="assets/css/main.css">
   <link rel="stylesheet" href="assets/css/layout.css">
-  <link rel="stylesheet" href="assets/css/components.css">
-
-  <style>
-    .page-header {
-      padding: 10rem 0 0;
-      text-align: center;
-      background: transparent;
-    }
-
-    .page-header-text {
-      padding-bottom: 3rem;
-    }
-
-    .page-header-hero {
-      width: 100%;
-      border-radius: 1.5rem;
-      overflow: hidden;
-      aspect-ratio: 16/9;
-      margin-top: 3rem;
-      max-height: 680px;
-    }
-
-    .page-header-hero img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
-    }
-
-    .faq-container {
-      max-width: 800px;
-      margin: 0 auto;
-    }
-  </style>
+  <link rel="stylesheet" href="assets/css/components.css">`n  <link rel="stylesheet" href="assets/css/pages.css">
 </head>
 
 <body>
 
   <nav class="navbar scrolled">
     <div class="container nav-container">
-      <a href="index.html" class="logo"><img src="assets/images/logo (2).png" alt="Agency Logo" style="height: 40px; width: auto; display: block;"></a>
+      <a href="index.html" class="logo"><img src="assets/images/logo (2).png" alt="Agency Logo"></a>
       <button class="mobile-menu-btn" aria-label="Toggle Menu">
         <i class="ph ph-list"></i>
       </button>
@@ -72,8 +39,8 @@
   <header class="page-header">
     <div class="container">
       <div class="page-header-text">
-        <h1 class="gsap-fade-up" style="font-size: clamp(3rem, 7vw, 6.5rem); font-weight: 400; letter-spacing: -0.04em; line-height: 1.1; margin-bottom: 1.5rem;">Frequently asked<br>questions.</h1>
-        <p class="gsap-fade-up" style="max-width: 600px; margin: 0 auto; font-size: 1.125rem; color: var(--text-muted);">Everything you need to know about working with us.</p>
+        <h1 class="gsap-fade-up page-header-title">Frequently asked<br>questions.</h1>
+        <p class="gsap-fade-up page-header-subtitle">Everything you need to know about working with us.</p>
       </div>
       <div class="page-header-hero gsap-fade-up">
         <img src="https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?auto=format&fit=crop&w=1920&q=80" alt="FAQ - Frequently Asked Questions">
@@ -140,7 +107,7 @@
   <section class="section-padding">
     <div class="container text-center gsap-fade-up">
       <h2>Still have questions?</h2>
-      <p style="margin: 1rem auto 2rem;">Reach out to our team for personalized answers.</p>
+      <p class="cta-text-muted">Reach out to our team for personalized answers.</p>
       <a href="contact.html" class="btn">Contact Us</a>
     </div>
   </section>
@@ -195,7 +162,7 @@
         </div>
       </div>
       <div class="footer-bottom">
-        <p style="margin: 0; color: inherit; font-size: inherit;">Copyright &copy; Agency 2026. All rights reserved.</p>
+        <p>Copyright &copy; Agency 2026. All rights reserved.</p>
       </div>
     </div>
   </footer>

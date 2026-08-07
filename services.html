@@ -11,65 +11,7 @@
   <script src="https://unpkg.com/@phosphor-icons/web"></script>
   <link rel="stylesheet" href="assets/css/main.css">
   <link rel="stylesheet" href="assets/css/layout.css">
-  <link rel="stylesheet" href="assets/css/components.css">
-
-  <style>
-    .page-header {
-      padding: 10rem 0 0;
-      text-align: center;
-      background: transparent;
-    }
-
-    .page-header-text {
-      padding-bottom: 3rem;
-    }
-
-    .page-header-hero {
-      width: 100%;
-      border-radius: 1.5rem;
-      overflow: hidden;
-      aspect-ratio: 16/9;
-      margin-top: 3rem;
-      max-height: 680px;
-    }
-
-    .page-header-hero img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
-    }
-
-    .service-detail {
-      padding: var(--spacing-lg) 0;
-    }
-
-    .service-detail:nth-child(even) .container .grid {
-      direction: rtl;
-    }
-
-    .service-detail:nth-child(even) .container .grid>* {
-      direction: ltr;
-    }
-
-
-
-    .feature-list {
-      margin-top: 1.5rem;
-    }
-
-    .feature-list li {
-      display: flex;
-      align-items: center;
-      gap: 0.75rem;
-      margin-bottom: 0.75rem;
-      color: var(--text-muted);
-    }
-
-    .feature-list i {
-      color: var(--primary);
-    }
-  </style>
+  <link rel="stylesheet" href="assets/css/components.css">`n  <link rel="stylesheet" href="assets/css/pages.css">
 </head>
 
 <body>
@@ -78,7 +20,7 @@
   <nav class="navbar scrolled">
     <div class="container nav-container">
       <a href="index.html" class="logo">
-        <img src="assets/images/logo (2).png" alt="Agency Logo" style="height: 40px; width: auto; display: block;">
+        <img src="assets/images/logo (2).png" alt="Agency Logo">
       </a>
       <button class="mobile-menu-btn" aria-label="Toggle Menu">
         <i class="ph ph-list"></i>
@@ -100,8 +42,8 @@
   <header class="page-header">
     <div class="container">
       <div class="page-header-text">
-        <h1 class="gsap-fade-up" style="font-size: clamp(3rem, 7vw, 6.5rem); font-weight: 400; letter-spacing: -0.04em; line-height: 1.1; margin-bottom: 1.5rem;">Comprehensive digital<br>solutions.</h1>
-        <p class="gsap-fade-up" style="max-width: 600px; margin: 0 auto; font-size: 1.125rem; color: var(--text-muted);">Everything you need to build, launch, and grow your digital presence.</p>
+        <h1 class="gsap-fade-up page-header-title">Comprehensive digital<br>solutions.</h1>
+        <p class="gsap-fade-up page-header-subtitle">Everything you need to build, launch, and grow your digital presence.</p>
       </div>
       <div class="page-header-hero gsap-fade-up">
         <img src="https://images.unsplash.com/photo-1600880292203-757bb62b4baf?auto=format&fit=crop&w=1920&q=80" alt="Our Services - Digital Solutions">
@@ -124,8 +66,7 @@
             <li><i class="ph-fill ph-check-circle"></i> Interaction Design</li>
           </ul>
         </div>
-        <div class="gsap-fade-up" style="border-radius: 1.25rem; overflow: hidden; aspect-ratio: 4/3;">
-          <img src="https://images.unsplash.com/photo-1534447677768-be436bb09401?auto=format&fit=crop&w=1200&q=80" alt="UI/UX Design" style="width: 100%; height: 100%; object-fit: cover; display: block;">
+        <div class="gsap-fade-up service-img-wrapper"><img src="https://images.unsplash.com/photo-1534447677768-be436bb09401?auto=format&fit=crop&w=1200&q=80" alt="UI/UX Design">
         </div>
       </div>
     </div>
@@ -146,8 +87,7 @@
             <li><i class="ph-fill ph-check-circle"></i> Performance Optimization</li>
           </ul>
         </div>
-        <div class="gsap-fade-up" style="border-radius: 1.25rem; overflow: hidden; aspect-ratio: 4/3;">
-          <img src="https://images.unsplash.com/photo-1555066931-4365d14bab8c?auto=format&fit=crop&w=1200&q=80" alt="Web Development" style="width: 100%; height: 100%; object-fit: cover; display: block;">
+        <div class="gsap-fade-up service-img-wrapper"><img src="https://images.unsplash.com/photo-1555066931-4365d14bab8c?auto=format&fit=crop&w=1200&q=80" alt="Web Development">
         </div>
       </div>
     </div>
@@ -168,8 +108,7 @@
             <li><i class="ph-fill ph-check-circle"></i> Copywriting & Tone of Voice</li>
           </ul>
         </div>
-        <div class="gsap-fade-up" style="border-radius: 1.25rem; overflow: hidden; aspect-ratio: 4/3;">
-          <img src="https://images.unsplash.com/photo-1561070791-2526d30994b5?auto=format&fit=crop&w=1200&q=80" alt="Brand Strategy" style="width: 100%; height: 100%; object-fit: cover; display: block;">
+        <div class="gsap-fade-up service-img-wrapper"><img src="https://images.unsplash.com/photo-1561070791-2526d30994b5?auto=format&fit=crop&w=1200&q=80" alt="Brand Strategy">
         </div>
         </div>
       </div>
@@ -180,7 +119,7 @@
   <section class="section-padding">
     <div class="container text-center gsap-fade-up">
       <h2>Need a custom solution?</h2>
-      <p style="margin: 1rem auto 2rem;">We tailor our services to meet your specific project requirements.</p>
+      <p class="cta-text-muted">We tailor our services to meet your specific project requirements.</p>
       <a href="contact.html" class="btn">Get a Proposal</a>
     </div>
   </section>
@@ -235,7 +174,7 @@
         </div>
       </div>
       <div class="footer-bottom">
-        <p style="margin: 0; color: inherit; font-size: inherit;">Copyright &copy; Agency 2026. All rights reserved.</p>
+        <p>Copyright &copy; Agency 2026. All rights reserved.</p>
       </div>
     </div>
   </footer>

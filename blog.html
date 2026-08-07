@@ -11,129 +11,14 @@
   <script src="https://unpkg.com/@phosphor-icons/web"></script>
   <link rel="stylesheet" href="assets/css/main.css">
   <link rel="stylesheet" href="assets/css/layout.css">
-  <link rel="stylesheet" href="assets/css/components.css">
-
-  <style>
-    .page-header {
-      padding: 10rem 0 0;
-      text-align: center;
-      background: transparent;
-    }
-
-    .page-header-text {
-      padding-bottom: 3rem;
-    }
-
-    .page-header-hero {
-      width: 100%;
-      border-radius: 1.5rem;
-      overflow: hidden;
-      aspect-ratio: 16/9;
-      margin-top: 3rem;
-      max-height: 680px;
-    }
-
-    .page-header-hero img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
-    }
-
-    .blog-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: var(--spacing-lg);
-    }
-
-    @media (max-width: 992px) {
-      .blog-grid {
-        grid-template-columns: repeat(2, 1fr);
-      }
-    }
-
-    @media (max-width: 768px) {
-      .blog-grid {
-        grid-template-columns: 1fr;
-      }
-    }
-
-    .blog-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-lg);
-      overflow: hidden;
-      transition: var(--transition);
-    }
-
-    .blog-card:hover {
-      transform: translateY(-5px);
-      border-color: rgba(255, 255, 255, 0.2);
-    }
-
-    .blog-img-container {
-      width: 100%;
-      aspect-ratio: 16/9;
-      overflow: hidden;
-    }
-
-    .blog-img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      transition: transform 0.5s ease;
-    }
-
-    .blog-card:hover .blog-img {
-      transform: scale(1.05);
-    }
-
-    .blog-content {
-      padding: 1.5rem;
-    }
-
-    .blog-meta {
-      font-size: 0.875rem;
-      color: var(--primary);
-      margin-bottom: 0.5rem;
-      font-weight: 500;
-    }
-
-    .blog-title {
-      font-size: 1.25rem;
-      margin-bottom: 0.75rem;
-      line-height: 1.4;
-    }
-
-    .blog-excerpt {
-      font-size: 0.95rem;
-      color: var(--text-muted);
-      margin-bottom: 1.5rem;
-    }
-
-    .blog-read-more {
-      color: var(--text);
-      font-weight: 600;
-      display: inline-flex;
-      align-items: center;
-      gap: 0.25rem;
-    }
-
-    .blog-read-more i {
-      transition: transform 0.3s ease;
-    }
-
-    .blog-read-more:hover i {
-      transform: translateX(4px);
-    }
-  </style>
+  <link rel="stylesheet" href="assets/css/components.css">`n  <link rel="stylesheet" href="assets/css/pages.css">
 </head>
 
 <body>
 
   <nav class="navbar scrolled">
     <div class="container nav-container">
-      <a href="index.html" class="logo"><img src="assets/images/logo (2).png" alt="Agency Logo" style="height: 40px; width: auto; display: block;"></a>
+      <a href="index.html" class="logo"><img src="assets/images/logo (2).png" alt="Agency Logo"></a>
       <button class="mobile-menu-btn" aria-label="Toggle Menu">
         <i class="ph ph-list"></i>
       </button>
@@ -154,8 +39,8 @@
   <header class="page-header">
     <div class="container">
       <div class="page-header-text">
-        <h1 class="gsap-fade-up" style="font-size: clamp(3rem, 7vw, 6.5rem); font-weight: 400; letter-spacing: -0.04em; line-height: 1.1; margin-bottom: 1.5rem;">Thoughts &<br>Perspectives.</h1>
-        <p class="gsap-fade-up" style="max-width: 600px; margin: 0 auto; font-size: 1.125rem; color: var(--text-muted);">Insights, ideas, and perspectives from our team on design, development, and the digital world.</p>
+        <h1 class="gsap-fade-up page-header-title">Thoughts &<br>Perspectives.</h1>
+        <p class="gsap-fade-up page-header-subtitle">Insights, ideas, and perspectives from our team on design, development, and the digital world.</p>
       </div>
       <div class="page-header-hero gsap-fade-up">
         <img src="https://images.unsplash.com/photo-1499951360447-b19be8fe80f5?auto=format&fit=crop&w=1920&q=80" alt="Blog - Thoughts and Perspectives">
@@ -264,7 +149,7 @@
         </div>
       </div>
       <div class="footer-bottom">
-        <p style="margin: 0; color: inherit; font-size: inherit;">Copyright &copy; Agency 2026. All rights reserved.</p>
+        <p>Copyright &copy; Agency 2026. All rights reserved.</p>
       </div>
     </div>
   </footer>

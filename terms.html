@@ -11,39 +11,14 @@
   <script src="https://unpkg.com/@phosphor-icons/web"></script>
   <link rel="stylesheet" href="assets/css/main.css">
   <link rel="stylesheet" href="assets/css/layout.css">
-  <link rel="stylesheet" href="assets/css/components.css">
-
-  <style>
-    .legal-content {
-      max-width: 800px;
-      margin: 0 auto;
-      padding: 10rem 0 5rem;
-    }
-
-    .legal-content h2 {
-      margin-top: 2.5rem;
-      font-size: 1.5rem;
-      color: var(--text);
-    }
-
-    .legal-content p {
-      margin-bottom: 1.5rem;
-    }
-
-    .legal-content ul {
-      list-style: disc;
-      padding-left: 1.5rem;
-      margin-bottom: 1.5rem;
-      color: var(--text-muted);
-    }
-  </style>
+  <link rel="stylesheet" href="assets/css/components.css">`n  <link rel="stylesheet" href="assets/css/pages.css">
 </head>
 
 <body>
 
   <nav class="navbar scrolled">
     <div class="container nav-container">
-      <a href="index.html" class="logo"><img src="assets/images/logo (2).png" alt="Agency Logo" style="height: 40px; width: auto; display: block;"></a>
+      <a href="index.html" class="logo"><img src="assets/images/logo (2).png" alt="Agency Logo"></a>
       <button class="mobile-menu-btn" aria-label="Toggle Menu">
         <i class="ph ph-list"></i>
       </button>
@@ -141,21 +116,13 @@
         </div>
       </div>
       <div class="footer-bottom">
-        <p style="margin: 0; color: inherit; font-size: inherit;">Copyright &copy; Agency 2026. All rights reserved.</p>
+        <p>Copyright &copy; Agency 2026. All rights reserved.</p>
       </div>
   </footer>
 
   <script src="https://unpkg.com/lenis@1.0.45/dist/lenis.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
-  <script src="assets/js/main.js"></script>
-  <script>
-    if (typeof gsap !== 'undefined') {
-      gsap.fromTo(".gsap-fade-up",
-        { y: 30, opacity: 0 },
-        { y: 0, opacity: 1, duration: 1, ease: "power3.out", delay: 0.1 }
-      );
-    }
-  </script>
+  <script src="assets/js/main.js"></script>`n  <script src="assets/js/page-fade.js"></script>
 </body>
 
 </html>

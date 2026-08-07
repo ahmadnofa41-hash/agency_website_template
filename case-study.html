@@ -11,120 +11,14 @@
   <script src="https://unpkg.com/@phosphor-icons/web"></script>
   <link rel="stylesheet" href="assets/css/main.css">
   <link rel="stylesheet" href="assets/css/layout.css">
-  <link rel="stylesheet" href="assets/css/components.css">
-
-  <style>
-    .page-header {
-      padding: 10rem 0 0;
-      text-align: center;
-      background: transparent;
-    }
-
-    .page-header-text {
-      padding-bottom: 3rem;
-    }
-
-    .page-header-hero {
-      width: 100%;
-      border-radius: 1.5rem;
-      overflow: hidden;
-      aspect-ratio: 16/9;
-      margin-top: 3rem;
-      max-height: 680px;
-    }
-
-    .page-header-hero img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
-    }
-
-    .portfolio-grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: var(--spacing-lg);
-    }
-
-    @media (max-width: 768px) {
-      .portfolio-grid {
-        grid-template-columns: 1fr;
-      }
-    }
-
-    .portfolio-item {
-      display: block;
-      position: relative;
-      border-radius: var(--radius-lg);
-      overflow: hidden;
-      aspect-ratio: 4/3;
-    }
-
-    .portfolio-item::after {
-      content: '';
-      position: absolute;
-      top: 0;
-      left: 0;
-      width: 100%;
-      height: 100%;
-      background: linear-gradient(to top, rgba(0, 0, 0, 0.8) 0%, transparent 50%);
-      opacity: 0;
-      transition: var(--transition);
-    }
-
-    .portfolio-item:hover::after {
-      opacity: 1;
-    }
-
-    .portfolio-img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      transition: transform 0.5s ease;
-    }
-
-    .portfolio-item:hover .portfolio-img {
-      transform: scale(1.05);
-    }
-
-    .portfolio-content {
-      position: absolute;
-      bottom: 0;
-      left: 0;
-      width: 100%;
-      padding: 2rem;
-      z-index: 10;
-      transform: translateY(20px);
-      opacity: 0;
-      transition: all 0.4s ease;
-    }
-
-    .portfolio-item:hover .portfolio-content {
-      transform: translateY(0);
-      opacity: 1;
-    }
-
-    .portfolio-title {
-      font-size: 1.5rem;
-      margin-bottom: 0.5rem;
-      color: #fff;
-    }
-
-    .portfolio-category {
-      color: var(--primary);
-      font-size: 0.875rem;
-      font-weight: 600;
-      text-transform: uppercase;
-      letter-spacing: 0.05em;
-    }
-  </style>
+  <link rel="stylesheet" href="assets/css/components.css">`n  <link rel="stylesheet" href="assets/css/pages.css">
 </head>
 
 <body>
 
   <nav class="navbar scrolled">
     <div class="container nav-container">
-      <a href="index.html" class="logo"><img src="assets/images/logo (2).png" alt="Agency Logo" style="height: 40px; width: auto; display: block;"></a>
+      <a href="index.html" class="logo"><img src="assets/images/logo (2).png" alt="Agency Logo"></a>
       <button class="mobile-menu-btn" aria-label="Toggle Menu">
         <i class="ph ph-list"></i>
       </button>
@@ -145,8 +39,8 @@
   <header class="page-header">
     <div class="container">
       <div class="page-header-text">
-        <h1 class="gsap-fade-up" style="font-size: clamp(3rem, 7vw, 6.5rem); font-weight: 400; letter-spacing: -0.04em; line-height: 1.1; margin-bottom: 1.5rem;">Selected works.<br>Real results.</h1>
-        <p class="gsap-fade-up" style="max-width: 600px; margin: 0 auto; font-size: 1.125rem; color: var(--text-muted);">A collection of projects where we turned bold ideas into measurable outcomes.</p>
+        <h1 class="gsap-fade-up page-header-title">Selected works.<br>Real results.</h1>
+        <p class="gsap-fade-up page-header-subtitle">A collection of projects where we turned bold ideas into measurable outcomes.</p>
       </div>
       <div class="page-header-hero gsap-fade-up">
         <img src="https://images.unsplash.com/photo-1522542550221-31fd19575a2d?auto=format&fit=crop&w=1920&q=80" alt="Our Work - Case Studies">
@@ -201,7 +95,7 @@
   <section class="section-padding">
     <div class="container text-center gsap-fade-up">
       <h2>Let's build something amazing</h2>
-      <p style="margin: 1rem auto 2rem;">Ready to take your digital presence to the next level?</p>
+      <p class="cta-text-muted">Ready to take your digital presence to the next level?</p>
       <a href="contact.html" class="btn">Start a Project</a>
     </div>
   </section>
@@ -257,7 +151,7 @@
         </div>
       </div>
       <div class="footer-bottom">
-        <p style="margin: 0; color: inherit; font-size: inherit;">Copyright &copy; Agency 2026. All rights reserved.</p>
+        <p>Copyright &copy; Agency 2026. All rights reserved.</p>
       </div>
     </div>
   </footer>

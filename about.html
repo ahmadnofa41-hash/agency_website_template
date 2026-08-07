@@ -18,80 +18,7 @@
   <link rel="stylesheet" href="assets/css/main.css">
   <link rel="stylesheet" href="assets/css/layout.css">
   <link rel="stylesheet" href="assets/css/components.css">
-
-  <style>
-    .page-header {
-      padding: 10rem 0 0;
-      text-align: center;
-      background: transparent;
-    }
-
-    .page-header-text {
-      padding-bottom: 3rem;
-    }
-
-    .page-header-hero {
-      width: 100%;
-      border-radius: 1.5rem;
-      overflow: hidden;
-      aspect-ratio: 16/9;
-      margin-top: 3rem;
-      max-height: 680px;
-    }
-
-    .page-header-hero img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
-    }
-
-    .team-member {
-      text-align: center;
-    }
-
-    .team-image {
-      width: 100%;
-      aspect-ratio: 1;
-      background: var(--surface);
-      border-radius: var(--radius-lg);
-      margin-bottom: 1.5rem;
-      border: 1px solid var(--border);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 4rem;
-      color: rgba(0, 0, 0, 0.1);
-      overflow: hidden;
-      position: relative;
-    }
-
-    .team-image img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      opacity: 0.8;
-      transition: var(--transition);
-    }
-
-    .team-member:hover .team-image img {
-      opacity: 1;
-      transform: scale(1.05);
-    }
-
-    .stat-card {
-      text-align: center;
-      padding: 2rem;
-    }
-
-    .stat-number {
-      font-size: 3.5rem;
-      font-family: var(--font-display);
-      font-weight: 600;
-      color: var(--primary);
-      margin-bottom: 0.5rem;
-    }
-  </style>
+  <link rel="stylesheet" href="assets/css/pages.css">
 </head>
 
 <body>
@@ -100,7 +27,7 @@
   <nav class="navbar scrolled">
     <div class="container nav-container">
       <a href="index.html" class="logo">
-        <img src="assets/images/logo (2).png" alt="Agency Logo" style="height: 40px; width: auto; display: block;">
+        <img src="assets/images/logo (2).png" alt="Agency Logo">
       </a>
 
       <button class="mobile-menu-btn" aria-label="Toggle Menu">
@@ -125,8 +52,8 @@
   <header class="page-header">
     <div class="container">
       <div class="page-header-text">
-        <h1 class="gsap-fade-up" style="font-size: clamp(3rem, 7vw, 6.5rem); font-weight: 400; letter-spacing: -0.04em; line-height: 1.1; margin-bottom: 1.5rem;">Driven by passion.<br>Defined by results.</h1>
-        <p class="gsap-fade-up" style="max-width: 600px; margin: 0 auto; font-size: 1.125rem; color: var(--text-muted);">We are an independent agency of digital makers, thinkers, and explorers.</p>
+        <h1 class="gsap-fade-up page-header-title">Driven by passion.<br>Defined by results.</h1>
+        <p class="gsap-fade-up page-header-subtitle">We are an independent agency of digital makers, thinkers, and explorers.</p>
       </div>
       <div class="page-header-hero gsap-fade-up">
         <img src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&w=1920&q=80" alt="About Agency - Our Team">
@@ -145,8 +72,8 @@
           <p>Our team is composed of industry veterans and young visionaries, working together to push the boundaries of
             what's possible on the web.</p>
         </div>
-        <div class="gsap-fade-up" style="border-radius: 1.25rem; overflow: hidden; aspect-ratio: 4/3;">
-          <img src="https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=1200&q=80" alt="Our Office" style="width: 100%; height: 100%; object-fit: cover; display: block;">
+        <div class="gsap-fade-up story-img-wrapper">
+          <img src="https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=1200&q=80" alt="Our Office">
         </div>
       </div>
     </div>
@@ -219,9 +146,9 @@
   <!-- CTA -->
   <section class="section-padding">
     <div class="container">
-      <div class="text-center gsap-fade-up" style="padding: 4rem 2rem;">
+      <div class="text-center gsap-fade-up about-cta-inner">
         <h2>Join our growing team</h2>
-        <p style="max-width: 500px; margin: 1rem auto 2rem;">We are always looking for talented individuals who are
+        <p class="cta-text-muted">We are always looking for talented individuals who are
           passionate about design and technology.</p>
         <a href="contact.html" class="btn">View Open Positions</a>
       </div>
@@ -278,7 +205,7 @@
         </div>
       </div>
       <div class="footer-bottom">
-        <p style="margin: 0; color: inherit; font-size: inherit;">Copyright &copy; Agency 2026. All rights reserved.</p>
+        <p>Copyright &copy; Agency 2026. All rights reserved.</p>
       </div>
     </div>
   </footer>
@@ -288,84 +215,7 @@
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
   <script src="assets/js/main.js"></script>
   <script src="assets/js/animations.js"></script>
-
-  <script>
-    document.addEventListener('DOMContentLoaded', () => {
-      const navItems      = document.querySelectorAll('.leadership-nav-item');
-      const descriptions  = document.querySelectorAll('.leadership-desc');
-      const videoWrappers = document.querySelectorAll('.leadership-video-wrapper');
-      const section       = document.querySelector('.leadership-cinematic');
-
-      // Helper: get the currently active video element
-      function getActiveVideo() {
-        const activeWrapper = document.querySelector('.leadership-video-wrapper.active');
-        return activeWrapper ? activeWrapper.querySelector('video') : null;
-      }
-
-      // Play a video from the start
-      function playVideo(video) {
-        if (!video) return;
-        video.currentTime = 0;
-        video.play().catch(() => {});
-      }
-
-      // Pause a video and reset to start
-      function resetVideo(video) {
-        if (!video) return;
-        video.pause();
-        video.currentTime = 0;
-      }
-
-      // Navigation click: switch active member and restart that video
-      navItems.forEach(item => {
-        item.addEventListener('click', () => {
-          const index = item.getAttribute('data-index');
-
-          // Pause & reset the currently playing video
-          resetVideo(getActiveVideo());
-
-          // Swap active classes
-          navItems.forEach(nav => nav.classList.remove('active'));
-          descriptions.forEach(desc => desc.classList.remove('active'));
-          videoWrappers.forEach(wrapper => wrapper.classList.remove('active'));
-
-          item.classList.add('active');
-          document.querySelector(`.leadership-desc[data-index="${index}"]`).classList.add('active');
-          document.querySelector(`.leadership-video-wrapper[data-index="${index}"]`).classList.add('active');
-
-          // Play the new active video from the start
-          playVideo(getActiveVideo());
-        });
-      });
-
-      // ended event: video stops at last frame — no action needed (no loop)
-      videoWrappers.forEach(wrapper => {
-        const video = wrapper.querySelector('video');
-        if (video) {
-          video.addEventListener('ended', () => {
-            // Intentionally left empty — video stays on last frame
-          });
-        }
-      });
-
-      // IntersectionObserver: play active video when section enters view,
-      // pause & reset when section leaves view
-      const observer = new IntersectionObserver((entries) => {
-        entries.forEach(entry => {
-          const activeVideo = getActiveVideo();
-          if (entry.isIntersecting) {
-            playVideo(activeVideo);
-          } else {
-            resetVideo(activeVideo);
-          }
-        });
-      }, {
-        threshold: 0.25  // trigger when at least 25% of section is visible
-      });
-
-      if (section) observer.observe(section);
-    });
-  </script>
+  <script src="assets/js/leadership.js"></script>
 </body>
 
 </html>
