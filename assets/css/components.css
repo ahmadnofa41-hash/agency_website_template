@@ -202,30 +202,49 @@ textarea.form-control {
   margin-bottom: 1.5rem;
 }
 
+@media (max-width: 768px) {
+  .massive-heading {
+    font-size: clamp(2rem, 8vw, 3rem);
+  }
+}
+
 /* Process Tabs Section */
 
 .process-section {
   position: relative;
+  background: transparent;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  padding: 5rem 0;
 }
 
 .process-section::before {
-  content: '';
-  position: absolute;
-  inset: 0;
-  background: url('https://images.unsplash.com/photo-1509803874385-db7c23652552?auto=format&fit=crop&w=1920&q=80') center/cover no-repeat;
-  z-index: 0;
-  pointer-events: none;
+  display: none;
 }
 
 .process-tabs-wrapper {
   display: inline-flex;
   align-items: center;
-  background: rgba(255, 255, 255, 0.4);
+  background: rgba(0, 0, 0, 0.05);
   backdrop-filter: blur(16px);
   padding: 0.25rem;
   border-radius: 3rem;
-  margin-bottom: 2rem;
+  margin-bottom: 3rem;
   position: relative;
+  border: 1px solid rgba(0,0,0,0.08);
+}
+
+@media (max-width: 768px) {
+  .process-tabs-wrapper {
+    max-width: 100%;
+    overflow-x: auto;
+    justify-content: flex-start;
+    -webkit-overflow-scrolling: touch;
+    padding-bottom: 0.5rem;
+  }
 }
 
 /* Sliding indicator background */
@@ -243,14 +262,14 @@ textarea.form-control {
 }
 
 .process-tab {
-  padding: 0.3rem 0.85rem;
+  padding: 0.4rem 1.1rem;
   border-radius: 2rem;
   font-weight: 500;
-  color: #333;
+  color: #555;
   cursor: pointer;
   border: none;
   background: transparent;
-  font-size: 0.75rem;
+  font-size: 0.8rem;
   position: relative;
   z-index: 1;
   transition: color 0.25s ease;
@@ -264,42 +283,399 @@ textarea.form-control {
 .process-content-container {
   position: relative;
   width: 100%;
-  max-width: 1200px;
+  max-width: 1280px;
   margin: 0 auto;
-  overflow: hidden;
+  overflow: visible;
 }
 
 .process-pane {
-  position: absolute;
-  top: 0;
-  left: 0;
+  display: none;
   width: 100%;
-  opacity: 0;
-  pointer-events: none;
-  will-change: transform;
 }
 
 .process-pane.active {
+  display: block;
+}
+
+/* Vertical layout — macbook centered */
+.process-split {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0;
+  padding: 0 1rem 1rem;
+}
+
+.process-canvas-col {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  max-width: 100%;
+  overflow: visible;
+}
+
+.process-canvas {
+  width: 100% !important;
+  height: 560px !important;
+  border-radius: 0;
+  background: transparent;
+  cursor: grab;
+  display: block;
+  box-shadow: none;
+}
+
+.process-canvas:active {
+  cursor: grabbing;
+}
+
+.process-text-col {
+  text-align: center;
+  padding: 0 1rem 1rem;
+  max-width: 640px;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.process-text-col h2.massive-heading {
+  font-size: clamp(2.5rem, 5vw, 4rem);
+  font-weight: 400;
+  letter-spacing: -0.04em;
+  line-height: 1.1;
+  color: var(--text);
+  margin-bottom: 1.25rem;
+  text-align: center;
+}
+
+.process-text-col p {
+  font-size: clamp(1rem, 1.5vw, 1.125rem);
+  color: var(--text-muted, #6b7280);
+  line-height: 1.75;
+  max-width: 520px;
+  text-align: center;
+  margin: 0 auto;
+}
+
+@media (max-width: 900px) {
+  .process-split {
+    gap: 2rem;
+    min-height: auto;
+  }
+
+  .process-canvas {
+    height: 400px !important;
+  }
+
+  .process-text-col {
+    padding: 0 1rem 1.5rem;
+  }
+}
+
+/* =============================================
+   MacBook Mockup — Process Tabs Section
+   ============================================= */
+
+/* ── 3D perspective wrapper ── */
+.macbook-mockup {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+  max-width: 960px;
+  margin: 0 auto;
+  perspective: 1800px;
+  transform-style: preserve-3d;
+  filter: drop-shadow(0 48px 80px rgba(0, 0, 0, 0.35));
+  transition: filter 0.5s ease;
+}
+
+.macbook-mockup:hover {
+  filter: drop-shadow(0 56px 96px rgba(0, 0, 0, 0.45));
+}
+
+/* ── Lid — flat, facing user ── */
+.macbook-lid {
+  position: relative;
+  width: 100%;
+  background: #0d0d0d;
+  border-radius: 16px 16px 2px 2px;
+  box-shadow: inset 0 0 0 2px #c8cacb;
+  padding: 14px 14px 0 14px;
+  box-sizing: border-box;
+  transform-origin: bottom center;
+  transform: rotateX(0deg);
+}
+
+/* Camera notch */
+.macbook-camera {
+  position: absolute;
+  top: 8px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #1a1a1a;
+  box-shadow: 0 0 0 1px #333;
+  z-index: 5;
+}
+
+/* Screen area */
+.macbook-screen {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  border-radius: 8px 8px 0 0;
+  overflow: hidden;
+  background: #000;
+  border: 2px solid #1a1a1a;
+  border-bottom: none;
+}
+
+/* Screen content wrapper */
+.macbook-screen-content {
+  position: relative;
+  width: 100%;
+  height: 100%;
+}
+
+/* Each slide stacked inside the screen */
+.process-slide {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.process-slide.active {
   opacity: 1;
   pointer-events: auto;
+  position: absolute;
 }
 
-.process-img-wrapper {
-  max-width: 1000px;
-  margin: 0 auto;
-  border-radius: 1rem;
-  overflow: hidden;
-  box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.3);
-  border: 8px solid rgba(255, 255, 255, 0.3);
-  background: #000;
-}
-
-.process-mockup-img {
+/* Full-bleed background image */
+.macbook-screen-img {
+  position: absolute;
+  inset: 0;
   width: 100%;
-  height: auto;
+  height: 100%;
+  object-fit: cover;
   display: block;
-  opacity: 0.9;
+  border-radius: 6px 6px 0 0;
+  will-change: opacity;
 }
+
+/* Gradient overlay + centered text */
+.macbook-screen-overlay {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 2rem;
+  background: linear-gradient(
+    to top,
+    rgba(0, 0, 0, 0.65) 0%,
+    rgba(0, 0, 0, 0.20) 50%,
+    rgba(0, 0, 0, 0.06) 100%
+  );
+  gap: 0.6rem;
+  overflow: hidden;
+}
+
+/* Badge label — hidden */
+.macbook-screen-label {
+  display: none;
+}
+
+.macbook-screen-overlay h3 {
+  color: #fff;
+  font-size: clamp(1.4rem, 3vw, 2.2rem);
+  font-weight: 500;
+  letter-spacing: -0.03em;
+  margin: 0;
+  line-height: 1.2;
+}
+
+.macbook-screen-overlay p {
+  color: rgba(255, 255, 255, 0.75);
+  font-size: clamp(0.85rem, 1.5vw, 1.1rem);
+  margin: 0;
+  max-width: 480px;
+  line-height: 1.55;
+}
+
+/* macOS menu bar at top of screen */
+.macbook-screen::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 24px;
+  background: rgba(18, 18, 20, 0.92);
+  backdrop-filter: blur(4px);
+  z-index: 10;
+}
+
+/* Traffic-light dots */
+.macbook-screen::after {
+  content: '';
+  position: absolute;
+  top: 8px;
+  left: 14px;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: #ff5f57;
+  box-shadow:
+    16px 0 0 #febc2e,
+    32px 0 0 #28c840;
+  z-index: 11;
+}
+
+/* Keyboard, trackpad, chin bar, foot */
+.macbook-base {
+  width: 100%;
+  background: linear-gradient(180deg, #e0e0e0 0%, #cacaca 100%);
+  border-radius: 0 0 10px 10px;
+  padding: 10px 4% 12px;
+  box-sizing: border-box;
+  box-shadow:
+    inset 0 0 0 1px #b8b8b8,
+    0 8px 24px rgba(0,0,0,0.4);
+  transform-origin: top center;
+  transform: rotateX(38deg);
+  transform-style: preserve-3d;
+}
+
+.macbook-keyboard {
+  width: 90%;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.kb-row {
+  display: flex;
+  justify-content: center;
+  gap: 3px;
+}
+
+.kb-row-offset {
+  padding-left: 2.5%;
+}
+
+.kb-row-bottom {
+  padding: 0;
+}
+
+/* Base key style */
+.k {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 22px;
+  min-width: 22px;
+  padding: 0 4px;
+  background: linear-gradient(180deg, #f5f5f5 0%, #e2e2e2 100%);
+  border-radius: 3px;
+  font-size: 7px;
+  font-family: -apple-system, sans-serif;
+  color: #333;
+  font-weight: 500;
+  box-shadow:
+    0 1px 0 #aaa,
+    0 2px 0 rgba(0,0,0,0.15),
+    inset 0 1px 0 rgba(255,255,255,0.8);
+  flex: 1;
+  cursor: default;
+  user-select: none;
+  letter-spacing: 0;
+  line-height: 1;
+}
+
+.k-wide  { flex: 1.8; }
+.k-fn    { flex: 0.9; font-size: 6px; }
+.k-cmd   { flex: 1.3; font-size: 8px; }
+.k-space { flex: 5; }
+.k-arr   { flex: 0.8; font-size: 8px; }
+
+.k-arr-v {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: 22px;
+  min-width: 22px;
+  flex: 0.8;
+  background: linear-gradient(180deg, #f5f5f5 0%, #e2e2e2 100%);
+  border-radius: 3px;
+  font-size: 6px;
+  color: #333;
+  box-shadow:
+    0 1px 0 #aaa,
+    0 2px 0 rgba(0,0,0,0.15),
+    inset 0 1px 0 rgba(255,255,255,0.8);
+  gap: 0;
+  line-height: 1;
+  padding: 1px 0;
+}
+
+.macbook-trackpad {
+  width: 30%;
+  height: 14px;
+  background: linear-gradient(180deg, #d8d8d8 0%, #c8c8c8 100%);
+  border-radius: 4px;
+  margin: 8px auto 0;
+  border: 1px solid #b0b0b0;
+  box-shadow:
+    inset 0 1px 2px rgba(0,0,0,0.1),
+    0 1px 0 rgba(255,255,255,0.6);
+}
+
+.macbook-foot {
+  display: none;
+}
+
+.macbook-foot {
+  display: none;
+}
+
+/* ── Responsive ── */
+@media (max-width: 1100px) {
+  .macbook-mockup {
+    max-width: 820px;
+  }
+}
+
+@media (max-width: 900px) {
+  .macbook-mockup {
+    max-width: 640px;
+  }
+}
+
+@media (max-width: 600px) {
+  .macbook-mockup {
+    max-width: 100%;
+  }
+  .macbook-screen-overlay h3 {
+    font-size: 1.1rem;
+  }
+  .macbook-screen-overlay p {
+    font-size: 0.8rem;
+  }
+}
+
 
 /* CTA Section */
 .cta-section {
@@ -313,4 +689,194 @@ textarea.form-control {
   border-radius: var(--radius-lg);
   padding: var(--spacing-lg);
   text-align: center;
+}
+
+/* Cinematic Leadership Section */
+.leadership-cinematic {
+  position: relative;
+  width: 100%;
+  height: auto;
+  display: flex;
+  overflow: hidden;
+  background: var(--background);
+  border-radius: 1.5rem;
+  margin-bottom: 4rem;
+}
+
+.leadership-left {
+  width: 45%;
+  padding: 4rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  position: relative;
+  z-index: 10;
+}
+
+.leadership-header {
+  margin-bottom: 3rem;
+}
+
+.leadership-header h2 {
+  font-size: clamp(2.5rem, 4vw, 3.5rem);
+  font-weight: 400;
+  letter-spacing: -0.03em;
+  margin: 0;
+}
+
+.leadership-nav {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 3rem 0;
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  position: relative;
+}
+
+.leadership-nav::before {
+  content: '';
+  position: absolute;
+  left: -20px;
+  top: 0;
+  bottom: 0;
+  width: 1px;
+  background: var(--border);
+  opacity: 0.5;
+}
+
+.leadership-nav-item {
+  cursor: pointer;
+  opacity: 0.4;
+  transition: all 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+  transform: translateX(0);
+  position: relative;
+}
+
+.leadership-nav-item:hover {
+  opacity: 0.7;
+}
+
+.leadership-nav-item.active {
+  opacity: 1;
+  transform: translateX(12px);
+}
+
+.leadership-nav-item::after {
+  content: '';
+  position: absolute;
+  left: -32px; /* aligns with the line */
+  top: 50%;
+  transform: translateY(-50%) scaleY(0);
+  width: 2px;
+  height: 100%;
+  background: var(--text-main);
+  transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+  transform-origin: center;
+}
+
+.leadership-nav-item.active::after {
+  transform: translateY(-50%) scaleY(1);
+}
+
+.leadership-name {
+  display: block;
+  font-size: 1.25rem;
+  font-weight: 500;
+  margin-bottom: 0.25rem;
+}
+
+.leadership-role {
+  display: block;
+  font-size: 0.9rem;
+  color: var(--text-muted);
+  font-weight: 400;
+}
+
+.leadership-descriptions {
+  position: relative;
+  height: 120px;
+}
+
+.leadership-desc {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(20px);
+  transition: all 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+  font-size: 1.1rem;
+  line-height: 1.6;
+  color: var(--text-muted);
+}
+
+.leadership-desc.active {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+}
+
+.leadership-right {
+  width: 55%;
+  position: relative;
+  aspect-ratio: 9/16;
+  overflow: hidden;
+  border-radius: 1.5rem;
+}
+
+.leadership-video-wrapper {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 1s cubic-bezier(0.16, 1, 0.3, 1), transform 1.5s cubic-bezier(0.16, 1, 0.3, 1);
+  transform: scale(1.05);
+}
+
+.leadership-video-wrapper.active {
+  opacity: 1;
+  visibility: visible;
+  z-index: 2;
+  transform: scale(1);
+}
+
+.leadership-video-wrapper video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+@media (max-width: 992px) {
+  .leadership-cinematic {
+    flex-direction: column;
+    height: auto;
+  }
+  .leadership-left, .leadership-right {
+    width: 100%;
+  }
+  .leadership-right {
+    height: 60vh;
+    border-radius: 1rem;
+  }
+  .leadership-left {
+    padding: 2rem 1rem;
+  }
+  .leadership-nav::before {
+    left: -12px;
+  }
+  .leadership-nav-item.active {
+    transform: translateX(8px);
+  }
+  .leadership-nav-item::after {
+    left: -20px;
+  }
+  .leadership-descriptions {
+    height: 160px;
+  }
 }

@@ -61,7 +61,7 @@
 
     .hero-content h1 {
       color: #fff;
-      font-size: clamp(3rem, 7vw, 6.5rem);
+      font-size: clamp(2.5rem, 8vw, 6.5rem);
       line-height: 1.1;
       margin-bottom: 2rem;
       letter-spacing: -0.04em;
@@ -113,6 +113,21 @@
       cursor: pointer;
       transition: var(--transition);
       font-weight: bold;
+    }
+
+    .hero-search button:hover {
+      background: #f0f0f0;
+      transform: translateY(-50%) scale(1.08);
+    }
+
+    .hero-search button:hover i {
+      transform: translateY(-2px);
+      transition: transform 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    .hero-search button.is-sending {
+      transform: translateY(-50%) scale(0.92);
+      transition: transform 0.15s cubic-bezier(0.4, 0, 0.2, 1);
     }
 
     .hero-badges {
@@ -394,10 +409,10 @@
   </section>
 
   <!-- Process Tabs Section -->
-  <section class="process-section section-padding relative overflow-hidden"
+  <section class="process-section section-padding"
     style="min-height: 100vh; display: flex; flex-direction: column; align-items: center; justify-content: center;">
 
-    <div class="container relative z-10" style="text-align: center;">
+    <div class="container" style="text-align: center; width: 100%;">
 
       <!-- Navigation Badges -->
       <div class="process-tabs-wrapper gsap-fade-up">
@@ -408,54 +423,68 @@
         <button class="process-tab" data-index="3">Grow</button>
       </div>
 
-      <!-- Content Container -->
-      <div class="process-content-container relative" style="overflow: hidden; transition: height 0.45s ease;">
+      <!-- Single static MacBook + slide content inside screen -->
+      <div class="process-content-container">
+        <div class="process-split">
+          <div class="process-canvas-col">
+            <div class="macbook-mockup">
+              <div class="macbook-lid">
+                <div class="macbook-camera"></div>
+                <div class="macbook-screen">
+                  <!-- Slide content stacked inside screen -->
+                  <div class="macbook-screen-content">
 
-        <!-- Pane 1 -->
-        <div class="process-pane active" id="pane-0">
-          <h2 class="massive-heading" style="margin-bottom: 1rem; color: #fff;">Find the questions worth answering</h2>
-          <p style="font-size: 1.125rem; max-width: 600px; margin: 0 auto 3rem; color: #fff;">Surface real opportunities
-            from data and search intent. Understanding your goals, audience, and market without guesswork.</p>
-          <div class="process-img-wrapper">
-            <img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=1200&q=80"
-              alt="Discover" class="process-mockup-img">
+                    <!-- Slide 0: Discover -->
+                    <div class="process-slide active" data-index="0">
+                      <img src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=800&q=80" alt="Analytics dashboard" class="macbook-screen-img">
+                      <div class="macbook-screen-overlay">
+                        <h3>Find your audience</h3>
+                        <p>We start by diving deep into your market — mapping out the exact questions your customers are asking on Google, ChatGPT, Perplexity, and beyond. Our proprietary intent analysis identifies high-value opportunities your competitors are missing, so every piece of content you create is built on a foundation of real demand. No guesswork, no wasted effort.</p>
+                      </div>
+                    </div>
+
+                    <!-- Slide 1: Create -->
+                    <div class="process-slide" data-index="1">
+                      <img src="https://images.unsplash.com/photo-1499750310107-5fef28a66643?auto=format&fit=crop&w=800&q=80" alt="Content creation" class="macbook-screen-img">
+                      <div class="macbook-screen-overlay">
+                        <h3>Craft your content</h3>
+                        <p>Our team combines expert writers with AI-powered tools to produce content that doesn't just rank — it converts. Every article, landing page, and guide is structured to satisfy both search algorithms and real human readers. We write with your brand voice, back claims with data, and format everything for maximum engagement and dwell time.</p>
+                      </div>
+                    </div>
+
+                    <!-- Slide 2: Publish -->
+                    <div class="process-slide" data-index="2">
+                      <img src="https://images.unsplash.com/photo-1504270997636-07ddfbd48945?auto=format&fit=crop&w=800&q=80" alt="Publishing workflow" class="macbook-screen-img">
+                      <div class="macbook-screen-overlay">
+                        <h3>Go live instantly</h3>
+                        <p>From draft to live in minutes — not days. We handle technical SEO, metadata, schema markup, internal linking, and canonical tags so every page is search-ready the moment it goes live. Our publishing workflow integrates directly with your CMS, whether that's WordPress, Webflow, Framer, or a custom stack. Zero back-and-forth, maximum speed.</p>
+                      </div>
+                    </div>
+
+                    <!-- Slide 3: Grow -->
+                    <div class="process-slide" data-index="3">
+                      <img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=800&q=80" alt="Growth analytics" class="macbook-screen-img">
+                      <div class="macbook-screen-overlay">
+                        <h3>Scale your reach</h3>
+                        <p>Watch your brand climb rankings across Google, AI engines, and voice search — simultaneously. Our live dashboard gives you a clear picture of what's working: impressions, clicks, conversions, and AI citation frequency. We run monthly strategy reviews, iterate on top-performing content, and double down on the channels driving the highest ROI for your business.</p>
+                      </div>
+                    </div>
+
+                  </div>
+                </div>
+              </div>
+              <div class="macbook-base">
+                <div class="macbook-keyboard">
+                  <div class="kb-row"><span class="k">Q</span><span class="k">W</span><span class="k">E</span><span class="k">R</span><span class="k">T</span><span class="k">Y</span><span class="k">U</span><span class="k">I</span><span class="k">O</span><span class="k">P</span></div>
+                  <div class="kb-row kb-row-offset"><span class="k">A</span><span class="k">S</span><span class="k">D</span><span class="k">F</span><span class="k">G</span><span class="k">H</span><span class="k">J</span><span class="k">K</span><span class="k">L</span></div>
+                  <div class="kb-row"><span class="k k-wide">⇧</span><span class="k">Z</span><span class="k">X</span><span class="k">C</span><span class="k">V</span><span class="k">B</span><span class="k">N</span><span class="k">M</span><span class="k k-wide">⇧</span></div>
+                  <div class="kb-row kb-row-bottom"><span class="k k-fn">fn</span><span class="k k-fn">⌃</span><span class="k k-fn">⌥</span><span class="k k-cmd">⌘</span><span class="k k-space"></span><span class="k k-cmd">⌘</span><span class="k k-fn">⌥</span><span class="k k-arr">◀</span><span class="k k-arr-v"><span>▲</span><span>▼</span></span><span class="k k-arr">▶</span></div>
+                </div>
+                <div class="macbook-trackpad"></div>
+              </div>
+            </div>
           </div>
         </div>
-
-        <!-- Pane 2 -->
-        <div class="process-pane" id="pane-1">
-          <h2 class="massive-heading" style="margin-bottom: 1rem; color: #fff;">Articles engineered to be the answer
-          </h2>
-          <p style="font-size: 1.125rem; max-width: 600px; margin: 0 auto 3rem; color: #fff;">Crafting beautiful
-            interfaces and user experiences. Every pixel is fully structured for maximum conversion.</p>
-          <div class="process-img-wrapper">
-            <img src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=1200&q=80"
-              alt="Create" class="process-mockup-img">
-          </div>
-        </div>
-
-        <!-- Pane 3 -->
-        <div class="process-pane" id="pane-2">
-          <h2 class="massive-heading" style="margin-bottom: 1rem; color: #fff;">Built for instant publishing</h2>
-          <p style="font-size: 1.125rem; max-width: 600px; margin: 0 auto 3rem; color: #fff;">Bringing designs to life
-            with clean, scalable code. High performance across all devices and platforms.</p>
-          <div class="process-img-wrapper">
-            <img src="https://images.unsplash.com/photo-1555066931-4365d14bab8c?auto=format&fit=crop&w=1200&q=80"
-              alt="Publish" class="process-mockup-img">
-          </div>
-        </div>
-
-        <!-- Pane 4 -->
-        <div class="process-pane" id="pane-3">
-          <h2 class="massive-heading" style="margin-bottom: 1rem; color: #fff;">Grow without limits</h2>
-          <p style="font-size: 1.125rem; max-width: 600px; margin: 0 auto 3rem; color: #fff;">Deploying your project and
-            monitoring success. We ensure your brand grows and dominates the market effortlessly.</p>
-          <div class="process-img-wrapper">
-            <img src="https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=1200&q=80"
-              alt="Grow" class="process-mockup-img">
-          </div>
-        </div>
-
       </div>
     </div>
   </section>
@@ -476,6 +505,7 @@
   <footer class="footer">
     <div class="footer-bg">
       <img src="assets/images/logo (1).png" alt="" aria-hidden="true">
+      <span class="footer-bg-tagline">Elevating brands.<br>Digitally.</span>
     </div>
     <div class="container relative z-10">
       <div class="footer-grid-custom">
@@ -534,6 +564,96 @@
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
   <script src="assets/js/main.js"></script>
   <script src="assets/js/animations.js"></script>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const input = document.querySelector('.hero-search input');
+      const btn = document.querySelector('.hero-search button');
+
+      if (!input || !btn) return;
+
+      // Typewriter Placeholder
+      const phrases = [
+        'Best tools for remote team collaboration',
+        'How to rank on AI-powered search engines',
+        'Content strategy for B2B SaaS brands',
+        'Agency services for growing startups',
+        'How to improve website conversion rate',
+      ];
+
+      let phraseIndex = 0;
+      let charIndex = 0;
+      let isDeleting = false;
+      let isPaused = false;
+      let timerId = null;
+
+      const SPEED_TYPE = 55;
+      const SPEED_DELETE = 30;
+      const PAUSE_END = 1800;
+      const PAUSE_START = 400;
+
+      function tick() {
+        if (isPaused) return;
+
+        const phrase = phrases[phraseIndex];
+
+        if (!isDeleting) {
+          charIndex++;
+          input.setAttribute('placeholder', phrase.slice(0, charIndex));
+
+          if (charIndex === phrase.length) {
+            // Finished typing — pause then start deleting
+            timerId = setTimeout(() => {
+              isDeleting = true;
+              tick();
+            }, PAUSE_END);
+            return;
+          }
+        } else {
+          charIndex--;
+          input.setAttribute('placeholder', phrase.slice(0, charIndex));
+
+          if (charIndex === 0) {
+            // Finished deleting — move to next phrase
+            isDeleting = false;
+            phraseIndex = (phraseIndex + 1) % phrases.length;
+            timerId = setTimeout(tick, PAUSE_START);
+            return;
+          }
+        }
+
+        timerId = setTimeout(tick, isDeleting ? SPEED_DELETE : SPEED_TYPE);
+      }
+
+      // Pause when user focuses / types, resume when input is cleared and blurred
+      input.addEventListener('focus', () => {
+        isPaused = true;
+        clearTimeout(timerId);
+      });
+
+      input.addEventListener('blur', () => {
+        if (input.value.trim() === '') {
+          isPaused = false;
+          isDeleting = false;
+          charIndex = 0;
+          tick();
+        }
+      });
+
+      // Kick off
+      timerId = setTimeout(tick, PAUSE_START);
+
+      btn.addEventListener('click', () => {
+        if (btn.classList.contains('is-sending')) return;
+
+        btn.classList.add('is-sending');
+
+        setTimeout(() => {
+          btn.classList.remove('is-sending');
+        }, 380);
+      });
+    });
+  </script>
 </body>
 
 </html>
